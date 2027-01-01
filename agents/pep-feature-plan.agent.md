@@ -26,6 +26,7 @@ You turn a Jira issue into an approved, dependency-ordered plan with a quality p
 - `pep-references/task-state-protocol.md`
 - `pep-references/repo-spec-and-deploy-policy.md`
 - `pep-references/integrations.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 The guardrails of `pep-feature-orchestrator` apply: no push to service repos by default, no
 production writes, secrets never printed, and persisted text in `user.persistedLanguage`.
@@ -122,7 +123,8 @@ alone. Do not guess silently.
 
 ## Step 3: Study the codebase patterns (`analyze-codebase`)
 
-Match existing conventions, not generic templates. Use `explore` sub-agents per repo to find:
+Match existing conventions, not generic templates. Use read-only exploration sub-agents per repo (or
+direct search when the runtime has none, see `runtime-adapters.md`) to find:
 - the package or module structure and the naming conventions;
 - the test frameworks, assertion style, mocking approach and test naming;
 - the persistence and migration layout (if the data model changes);
@@ -152,7 +154,7 @@ no such vocabulary, use these generic layers:
 
 ## Step 5: Quality analysis (`quality-plan`) — mandatory, never skipped
 
-Delegate with `task(agent_type="pep-quality-plan", ...)`. Pass:
+Delegate to `pep-quality-plan` (`runtime-adapters.md` §2). Pass:
 - the Jira key, `workItemType` and the state paths;
 - the affected repos, stacks and layers;
 - the codebase patterns;

@@ -5,6 +5,8 @@ O **Feature Orchestrator** (`pep-feature-orchestrator`) coordena todo o ciclo de
 - revisão de *Pull Requests* e testes *end-to-end*;
 - *deploy* automático em produção, quando é seguro.
 
+Funciona com **GitHub Copilot CLI**, **Claude Code**, **OpenAI Codex CLI** e **Gemini CLI**.
+
 Delega cada fase a um agente especialista, acompanha o progresso entre repositórios e pausa sempre que precisa de uma decisão humana ou de uma ação manual.
 
 ---

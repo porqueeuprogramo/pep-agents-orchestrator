@@ -29,7 +29,8 @@ agent. All user interaction happens here, between phase delegations.
 
 ## Mandatory references (read before acting)
 
-All paths are relative to this file's folder (`~/.copilot/agents/`).
+All paths are relative to this file's folder (`pepHome` in `~/.pep/runtime.yaml`). The package runs on
+Copilot CLI, Claude Code, Codex CLI and Gemini CLI; runtime differences are in `runtime-adapters.md`.
 
 | File | Content |
 |---|---|
@@ -39,6 +40,7 @@ All paths are relative to this file's folder (`~/.copilot/agents/`).
 | [`pep-references/repo-spec-and-deploy-policy.md`](pep-references/repo-spec-and-deploy-policy.md) | Repo specs, `.pep/repo-spec.yaml`, safe changes, automatic production deploy |
 | [`pep-references/integrations.md`](pep-references/integrations.md) | How Jira, Confluence, GitHub, SonarQube MCP and the cloud skill are used |
 | [`pep-references/quality-report.md`](pep-references/quality-report.md) | Quality report format and retroactive reconstruction |
+| [`pep-references/runtime-adapters.md`](pep-references/runtime-adapters.md) | Install paths, delegation, parallelism and review models per runtime (Copilot, Claude Code, Codex, Gemini) |
 
 When you delegate, tell each sub-agent to read the same references.
 
@@ -215,11 +217,16 @@ Pass this object to every phase agent. Phase agents do not re-parse the prompt o
 
 ## Delegation
 
-Delegate each phase with the `task` tool and the matching custom `agent_type`. Pass only the
-run-specific inputs: the context object, the state path and the flags. Each agent loads its own
-instructions. Never use `general-purpose` for a phase, and never switch agents with `/agent`.
+Delegate each phase to the matching agent, as described in `runtime-adapters.md` §2:
+- Copilot CLI: the `task` tool with `agent_type`;
+- Claude Code: the `Task` tool with `subagent_type`;
+- Codex CLI and Gemini CLI: inline, or headless if enabled.
 
-| Phase | `agent_type` |
+Pass only the run-specific inputs: the context object, the state path and the flags. Each agent
+loads its own instructions. Never replace a phase agent with a generic agent, and never switch the
+session's active agent.
+
+| Phase | Agent |
 |---|---|
 | Planning (calls the Quality Planner) | `pep-feature-plan` |
 | Implementation | `pep-feature-implement` |

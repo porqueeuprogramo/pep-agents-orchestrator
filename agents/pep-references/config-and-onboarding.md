@@ -63,8 +63,12 @@ git:
   branchPattern: "feature/<KEY>-<slug>"
 
 review:
-  models: []                    # optional: up to 3 model ids for the multi-model review;
+  models: []                    # optional: up to 3 entries for the multi-model review; each is a model id
+                                # or {model: <id>, runner: copilot|claude|codex|gemini} (headless CLI)
                                 # empty → the review agent picks 3 different available models
+
+runtime:                        # optional; paths come from ~/.pep/runtime.yaml (written by install.sh)
+  headlessDelegation: false     # codex/gemini: run phase agents as child processes instead of inline
 
 e2e:
   method: none                  # none | github-workflow | command | http
@@ -116,7 +120,7 @@ Run this when `~/.pep/config.yaml` does not exist, or when the user asks to reco
    subscription or configuration names to use for `test` and `production`. For AWS, also ask for
    the SSO session name (`aws.ssoSession`).
    - Store names only.
-   - Check that the `pep-cloud-access` skill is installed in `~/.copilot/skills/`.
+   - Check that the `pep-cloud-access` skill is installed in `<skillsDir>` (from `~/.pep/runtime.yaml`).
    - For AWS, list the profiles with `find_aws_profile.py` so the user can pick one.
 6. **E2E (optional).** Ask how E2E tests run (`none`, `github-workflow`, `command` or `http`) and
    collect the non-secret parameters.

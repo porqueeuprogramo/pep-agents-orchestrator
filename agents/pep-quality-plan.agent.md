@@ -23,6 +23,7 @@ tools: ["execute", "read", "edit", "search", "agent", "skill"]
 - `pep-references/task-state-protocol.md`
 - `pep-references/integrations.md`
 - `pep-references/quality-report.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 The thresholds come from `config/quality-thresholds.yaml` in the shared state repo. Record its
 commit SHA as `configVersion`.

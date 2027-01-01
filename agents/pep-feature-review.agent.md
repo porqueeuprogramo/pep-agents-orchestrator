@@ -23,6 +23,7 @@ tools: ["execute", "read", "edit", "search", "agent", "skill"]
 - `pep-references/task-state-protocol.md`
 - `pep-references/integrations.md`
 - `pep-references/repo-spec-and-deploy-policy.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 ## Inputs
 
@@ -75,9 +76,13 @@ Use `repo: null` for cross-PR findings whose body starts with `Cross-PR:`.
 
 ## Step 3: Three parallel reviewers (`multi-model-review`)
 
-1. **Models.** Use `review.models` from the config. If it is empty, pick three **different**
-   models available in the session, from at least two providers when possible.
-2. **Launch** three `code-review` sub-agents in parallel, one focus each:
+1. **Models.** Choose them as described in `runtime-adapters.md` §3:
+   - `review.models` in the config (a model id, or `{model, runner}` for a headless CLI);
+   - otherwise three **different** models the runtime can select, from at least two providers when
+     possible;
+   - otherwise one model, with the `⚠ single-model review` warning.
+2. **Launch** three reviewer sub-agents in parallel, one focus each. If the runtime has no
+   sub-agents, run them one after the other (`runtime-adapters.md` §2):
    - **Reviewer A — architecture and spec:**
      - layer boundaries and separation of concerns;
      - domain correctness;

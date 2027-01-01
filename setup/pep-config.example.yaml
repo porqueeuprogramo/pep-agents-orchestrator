@@ -54,8 +54,12 @@ git:
   branchPattern: "feature/<KEY>-<slug>"
 
 review:
-  models: []                    # optional: up to 3 model ids for the multi-model review;
+  models: []                    # optional: up to 3 entries for the multi-model review; each is a model id
+                                # or {model: <id>, runner: copilot|claude|codex|gemini} (headless CLI)
                                 # empty → the review agent picks 3 different available models
+
+runtime:                        # optional; paths come from ~/.pep/runtime.yaml (written by install.sh)
+  headlessDelegation: false     # codex/gemini: run phase agents as child processes instead of inline
 
 e2e:
   method: none                  # none | github-workflow | command | http

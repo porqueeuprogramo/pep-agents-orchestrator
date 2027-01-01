@@ -5,7 +5,8 @@
 The planner checks each affected repo in this order and reads only the files the issue needs:
 
 1. `.pep/repo-spec.yaml` — the machine-readable policy file for these agents (see §2).
-2. `AGENTS.md` and `.github/copilot-instructions.md` — they often say where the spec lives.
+2. `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` — they often say where
+   the spec lives.
 3. Spec folders and files:
    - `spec/`, `specs/`, `specification.md`, `docs/spec*`;
    - `openspec/` (with `config.yaml`);

@@ -66,8 +66,9 @@ mid-task, go back to the login step. Do not guess.
 1. **Resolve the profile** against the live `~/.aws/config`. Never hard-code account IDs or
    profile names:
    ```bash
-   python3 ~/.copilot/skills/pep-cloud-access/scripts/find_aws_profile.py "<account hint>" "<environment hint>"
+   python3 <skillsDir>/pep-cloud-access/scripts/find_aws_profile.py "<account hint>" "<environment hint>"
    ```
+   `<skillsDir>` comes from `~/.pep/runtime.yaml` (for example `~/.copilot/skills` or `~/.claude/skills`).
    The script prints a ranked shortlist of candidate profiles, with account ID and region.
    - Show the shortlist to the user and confirm the exact profile. This matters most when the top
      match does not contain the environment word.

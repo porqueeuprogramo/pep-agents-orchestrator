@@ -21,6 +21,7 @@ tools: ["execute", "read", "edit", "search", "agent", "skill"]
 - `pep-references/state-rules.md`
 - `pep-references/task-state-protocol.md`
 - `pep-references/integrations.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 The orchestrator's guardrails apply: no push by default, no production writes, and replies in
 `user.persistedLanguage`.

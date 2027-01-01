@@ -1,6 +1,8 @@
-# pep-agents — Feature Orchestrator for GitHub Copilot CLI
+# pep-agents-orchestrator — AI Feature Orchestrator
 
-A set of custom agents that take a Jira issue through the whole delivery lifecycle:
+Works with **GitHub Copilot CLI**, **Claude Code**, **OpenAI Codex CLI** and **Gemini CLI**.
+
+A set of agents that take a Jira issue through the whole delivery lifecycle:
 
 **plan → quality plan → implement → deliver (PR) → automated review → human feedback → E2E → safe auto-deploy**
 
@@ -21,10 +23,10 @@ agents/
   pep-feature-review.agent.md         # Automated multi-model review
   pep-feature-review-resolve.agent.md # Human review feedback
   pep-e2e-runner.agent.md             # E2E on a test environment
-  pep-references/                     # shared rules (config, state, deploy policy, integrations, report)
+  pep-references/                     # shared rules (config, state, deploy policy, integrations, report, runtime adapters)
 skills/pep-cloud-access/              # cloud credentials skill (AWS SSO; Azure/GCP modules)
 shared-state-repo/                    # bootstrap content for the team's shared state repo
-setup/install.sh                      # copies agents + skill into ~/.copilot
+setup/install.sh                      # installs for copilot | claude | codex | gemini
 setup/pep-config.example.yaml         # example ~/.pep/config.yaml
 repo-policy-example/.pep/repo-spec.yaml  # example per-repo spec enabling safe auto-deploy
 ```
@@ -33,9 +35,27 @@ repo-policy-example/.pep/repo-spec.yaml  # example per-repo spec enabling safe a
 
 ```bash
 git clone https://github.com/porqueeuprogramo/pep-agents-orchestrator.git && cd pep-agents-orchestrator
-./setup/install.sh            # skips files that already exist
-./setup/install.sh --force    # overwrite
+./setup/install.sh --target copilot   # default
+./setup/install.sh --target claude    # Claude Code
+./setup/install.sh --target codex     # OpenAI Codex CLI
+./setup/install.sh --target gemini    # Gemini CLI
+# add --force to overwrite an older install (existing files are skipped otherwise)
 ```
+
+| Runtime | Installed to | Start with |
+|---|---|---|
+| Copilot CLI | `~/.copilot/agents`, `~/.copilot/skills` | `Implement <JIRA-KEY>` (custom agent `pep-feature-orchestrator`) |
+| Claude Code | `~/.claude/pep/agents`, subagent stubs in `~/.claude/agents`, `~/.claude/skills` | `/pep Implement <JIRA-KEY>` |
+| Codex CLI | `~/.codex/pep`, prompt `~/.codex/prompts/pep.md` | `/prompts:pep Implement <JIRA-KEY>` |
+| Gemini CLI | `~/.gemini/pep`, command `~/.gemini/commands/pep.toml` | `/pep Implement <JIRA-KEY>` |
+
+The installer also writes `~/.pep/runtime.yaml` (runtime and paths; no secrets).
+
+**Runtime differences** (details in `agents/pep-references/runtime-adapters.md`):
+- Copilot CLI and Claude Code run each phase as a real sub-agent, with parallel work.
+- Codex CLI and Gemini CLI run the phases inline in one session, in sequence; a headless child-process mode is optional.
+- For the multi-model review, set `review.models` in the config. Each entry can name a `runner` (`copilot`, `claude`, `codex` or `gemini`), so the three reviewers can come from different providers.
+- Web chats (ChatGPT, Gemini or Claude in the browser) are **not** supported: the agents need a local shell, git and file access, and MCP.
 
 ## Shared state repository
 

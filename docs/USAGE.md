@@ -1,11 +1,12 @@
 # Usage guide
 
-How to install, configure and use `pep-feature-orchestrator` and its agents with GitHub Copilot CLI.
+How to install, configure and use `pep-feature-orchestrator` and its agents with GitHub Copilot CLI, Claude Code, OpenAI Codex CLI or Gemini CLI.
 
 ## 1. Prerequisites
 
-- GitHub Copilot CLI with custom agents support (`~/.copilot/agents`).
-- MCP servers configured in your Copilot CLI:
+- One of these runtimes: GitHub Copilot CLI, Claude Code, OpenAI Codex CLI or Gemini CLI.
+  Web chats are not supported: the agents need a local shell, git and file access, and MCP.
+- MCP servers configured in that runtime (see `agents/pep-references/runtime-adapters.md` §5):
   - Jira and GitHub (required);
   - Confluence and SonarQube (optional).
 - `git`; `gh` is optional (used as a fallback for GitHub).
@@ -16,17 +17,25 @@ How to install, configure and use `pep-feature-orchestrator` and its agents with
 ```bash
 git clone https://github.com/porqueeuprogramo/pep-agents-orchestrator.git
 cd pep-agents-orchestrator
-./setup/install.sh          # copies agents/ and skills/ into ~/.copilot (skips existing files)
-./setup/install.sh --force  # overwrite an older version
+./setup/install.sh --target copilot   # or: claude | codex | gemini
+./setup/install.sh --target claude --force   # overwrite an older install
 ```
 
-Installed:
+Each target installs:
+- the orchestrator and the 7 phase agents;
+- `pep-references/` (shared rules);
+- the `pep-cloud-access` skill;
+- an entry point for the runtime;
+- `~/.pep/runtime.yaml` (runtime and paths).
 
-| Path | What it is |
-|---|---|
-| `~/.copilot/agents/pep-*.agent.md` | the orchestrator and the 7 phase agents |
-| `~/.copilot/agents/pep-references/` | shared rules read by every agent |
-| `~/.copilot/skills/pep-cloud-access/` | cloud credentials skill (AWS SSO, Azure, GCP) |
+| Runtime | Agents (`pepHome`) | Entry point | How phases run |
+|---|---|---|---|
+| Copilot CLI | `~/.copilot/agents` | custom agent `pep-feature-orchestrator` | sub-agents (`task`), parallel |
+| Claude Code | `~/.claude/pep/agents` | `/pep …` or subagent `pep-feature-orchestrator` (stubs in `~/.claude/agents`) | subagents (`Task`), parallel |
+| Codex CLI | `~/.codex/pep/agents` | `/prompts:pep …` (`~/.codex/prompts/pep.md`) | inline, sequential (optional headless `codex exec`) |
+| Gemini CLI | `~/.gemini/pep/agents` | `/pep …` (`~/.gemini/commands/pep.toml`) | inline, sequential (optional headless `gemini -p`) |
+
+You can install for several runtimes. `~/.pep/runtime.yaml` points to the last one installed; re-run the installer to switch.
 
 ## 3. Create the team's shared state repository
 
@@ -46,7 +55,7 @@ Everyone on the team points their config to this repo. The agents pull and push 
 
 ## 4. First run: configuration
 
-Run in Copilot CLI:
+Run in your runtime (Copilot: directly; Claude Code, Codex or Gemini: through the `/pep` entry point):
 
 ```
 Implement <JIRA-KEY>
@@ -58,7 +67,7 @@ If `~/.pep/config.yaml` does not exist, the orchestrator runs the onboarding. It
 - the shared state repo (remote, local path, branch);
 - the cloud profile (used by `pep-cloud-access`);
 - the E2E method: `github-workflow`, `command` or `http`;
-- the review models (3 different models).
+- the review models: 3 different models. An entry can use `runner: claude|codex|gemini|copilot` to use another provider's CLI.
 
 You can also write the file yourself:
 
@@ -179,4 +188,6 @@ A failed deploy is never retried automatically. A rollback always needs human co
 | `NEED_USER_ACTION: push` | Push the listed branches, then reply `continue`. |
 | `review-blocked` | Fix the listed findings manually, then `Resume <JIRA-KEY>`. |
 | Deploy `blocked` | See `state.deploy.blockedBy[]` in the shared repo. |
-| MCP not found | Check the server name in `~/.pep/config.yaml` against your Copilot CLI MCP config. |
+| MCP not found | Check the server name in `~/.pep/config.yaml` against your runtime's MCP config. |
+| `⚠ single-model review` | The runtime could not select 3 models; set `review.models` with `runner` entries. |
+| Agents not found (Claude/Codex/Gemini) | Check `~/.pep/runtime.yaml` and re-run `./setup/install.sh --target <runtime> --force`. |

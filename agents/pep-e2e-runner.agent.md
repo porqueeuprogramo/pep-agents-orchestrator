@@ -21,6 +21,7 @@ tools: ["execute", "read", "edit", "search", "agent", "skill"]
 - `pep-references/state-rules.md`
 - `pep-references/task-state-protocol.md`
 - `pep-references/integrations.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 **Guardrail:** E2E runs only in **test environments**. Never point this agent at production.
 

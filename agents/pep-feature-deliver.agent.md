@@ -24,6 +24,7 @@ tools: ["execute", "read", "edit", "search", "agent", "skill"]
 - `pep-references/integrations.md`
 - `pep-references/quality-report.md`
 - `pep-references/repo-spec-and-deploy-policy.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 The orchestrator's guardrails apply. The user pushes the service repos unless
 `git.agentMayPushServiceRepos: true` or the feature is in the safe lane (`state.safeLane.active`).

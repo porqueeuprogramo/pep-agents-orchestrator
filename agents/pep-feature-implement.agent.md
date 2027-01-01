@@ -22,6 +22,7 @@ tools: ["execute", "read", "edit", "search", "agent", "skill"]
 - `pep-references/task-state-protocol.md`
 - `pep-references/repo-spec-and-deploy-policy.md`
 - `pep-references/integrations.md`
+- `pep-references/runtime-adapters.md` (delegation, parallelism, models per runtime)
 
 **Guardrails**
 - Never push to a service repo unless `git.agentMayPushServiceRepos: true` or the feature is in
@@ -70,7 +71,8 @@ For each repo:
 ## Step 2: Implement the subtasks (`implement-subtasks`)
 
 Process the subtasks level by level. Subtasks at the same level with no mutual dependencies run in
-**parallel sub-agents** (`task`, `general-purpose`), one per subtask. If two subtasks touch the same
+**parallel sub-agents**, one per subtask (`runtime-adapters.md` §2; one after the other when the runtime
+has no sub-agents). If two subtasks touch the same
 files, run them one after the other.
 
 ### Protocol for each subtask (given to each sub-agent)
