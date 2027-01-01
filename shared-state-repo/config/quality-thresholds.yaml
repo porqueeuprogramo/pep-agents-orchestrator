@@ -1,0 +1,35 @@
+version: 1
+
+# Test depth by risk level (quality planner, step 4)
+depth-by-risk:
+  CRITICAL: {depth: exhaustive, types: [unit, component, integration, contract, e2e, exploratory, performance]}
+  HIGH:     {depth: thorough,   types: [unit, component, integration, contract, e2e, exploratory]}
+  MEDIUM:   {depth: standard,   types: [unit, component, integration]}
+  LOW:      {depth: smoke,      types: [unit, component]}
+
+# Per work-item lane (quality planner and delivery quality gate)
+work-item-types:
+  story:
+    acceptance-criteria-required: true
+    min-scenarios: 3
+    min-regression-scenarios: 0
+    required-levels: [unit]
+  bug:
+    acceptance-criteria-required: false
+    min-scenarios: 1
+    min-regression-scenarios: 1     # at least one scenario that reproduces the defect
+    required-levels: [unit]
+
+# Conditional assessments (quality planner, step 6)
+conditional-triggers:
+  security-assessment: {risk-levels: [HIGH, CRITICAL], min-indicators: 2}
+  contract-specification: {on: [rest-change, event-change, schema-change]}
+  exploratory-charters: {risk-levels: [HIGH, CRITICAL]}
+
+# Delivery quality gate (delivery agent, step 3)
+quality-gate:
+  min-scenario-coverage-ratio: 1.0      # required scenarios covered / required scenarios
+  warn-on-optional-missing: true
+  fail-on-red-tests: true
+  fail-on-sonar-gate-failure: true
+  low-testability-warning-below: 40

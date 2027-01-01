@@ -1,0 +1,53 @@
+# Example policy: copy to <your-repo>/.pep/repo-spec.yaml and adapt.
+# autoDeployToProduction is false by default; switch it on only after the team agrees on safeChanges.
+# Full rules: agents/pep-references/repo-spec-and-deploy-policy.md
+
+version: 1
+
+spec:
+  docs: [AGENTS.md, spec/]          # where the human-readable spec lives
+  updateOnChange: true              # implementation agent updates the spec automatically
+  protectedPaths: []                # spec files the agents must never edit (propose instead)
+
+deploy:
+  autoDeployToProduction: false     # master switch — nothing is deployed automatically if false
+  maxRisk: LOW                      # highest quality-plan risk level allowed for auto deploy
+  requiresMerge: true               # deploy only after the PR is merged into `pipeline.ref`
+  autoMerge: true                   # safe lane: agents push the feature branch, fix review findings and merge the PR themselves
+  mergeMethod: squash               # squash | merge | rebase
+  deleteBranchAfterMerge: true
+  requireE2E: false                 # E2E must pass before auto deploy
+  requireSonar: true                # SonarQube gate must pass before auto deploy
+  pipeline:                         # how production is deployed; if absent → no auto deploy
+    type: github-actions            # github-actions | command
+    repo: null                      # default: this repo
+    workflow: deploy-production.yml # file under .github/workflows/
+    ref: main
+    inputs: {environment: production}
+    command: null                   # type = command: e.g. "make deploy ENV=production"
+    cloudProfile: production        # optional: profile key passed to the cloud skill
+  rollback:                         # optional; only ever run with human confirmation
+    workflow: rollback-production.yml
+    inputs: {}
+  safeChanges:                      # the ONLY changes allowed to go to production automatically
+    - id: dashboard-metric
+      description: Change or add a metric/panel in an existing dashboard definition
+      paths: ["dashboards/**/*.json"]
+      operations: [modify]
+    - id: db-add-optional-column
+      description: Add a nullable column without default rewrite, backfill or index to an existing table
+      paths: ["db/migrations/**"]
+      operations: [add]
+      contentRules:
+        allow: ["ADD COLUMN .* NULL"]
+        deny: ["DROP", "RENAME", "ALTER COLUMN .* TYPE", "NOT NULL", "UPDATE ", "DELETE ", "CREATE INDEX"]
+  alwaysAllowedWithSafe:            # files that may accompany a safe change (tests, spec, changelog)
+    - "**/*Test.*"
+    - "**/*.spec.*"
+    - "spec/**"
+    - "CHANGELOG.md"
+  neverSafe:                        # any match makes the whole feature non-safe
+    - "**/auth/**"
+    - "**/*secret*"
+    - "infra/**"
+    - ".github/workflows/**"

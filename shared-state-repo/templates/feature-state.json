@@ -1,0 +1,1088 @@
+{
+  "stateSchemaVersion": 1,
+  "jiraKey": "<JIRA-KEY>",
+  "storyTitle": null,
+  "workItemType": null,
+  "jiraIssueType": null,
+  "autonomyLevel": "supervised",
+  "executionMode": "full",
+  "phase": "init",
+  "currentStage": "init",
+  "branch": null,
+  "createdBy": null,
+  "createdAt": null,
+  "lock": null,
+  "history": [],
+  "integrations": {},
+  "platformSpec": null,
+  "confluenceRefs": [],
+  "repos": [],
+  "codebasePatterns": {},
+  "subtasks": [],
+  "mergeOrder": [],
+  "qualityStateRef": null,
+  "qualityGate": null,
+  "prUrls": {},
+  "prCommentIds": {},
+  "jiraCommentIds": {},
+  "reviewFindings": [],
+  "reviewFixLoop": {
+    "iteration": 0,
+    "maxIterations": 2,
+    "mustFixCount": 0,
+    "resolvedCount": 0,
+    "unresolvedFindings": []
+  },
+  "feedback": {
+    "lastHandledAt": null,
+    "handled": []
+  },
+  "specProposal": null,
+  "e2e": null,
+  "safeLane": {
+    "active": false,
+    "reasons": [],
+    "merges": []
+  },
+  "deploy": {
+    "status": "not-evaluated",
+    "blockedBy": [],
+    "runs": [],
+    "manualOverride": false
+  },
+  "qualityAudit": {},
+  "errors": [],
+  "stages": [
+    {
+      "id": "init",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "load-config",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [],
+          "completionCriteria": "~/.pep/config.yaml valid (onboarding done if it was missing)",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "parse-issue",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [
+            "load-config"
+          ],
+          "completionCriteria": "Jira key validated, workItemType and autonomy level recorded",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "integration-preflight",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [
+            "parse-issue"
+          ],
+          "completionCriteria": "Jira and GitHub reachable; optional integrations recorded as ok or not verified",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "sync-state",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [
+            "parse-issue"
+          ],
+          "completionCriteria": "Shared state repo pulled, lock acquired, history entry pushed",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "read-issue",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "integration-preflight",
+            "sync-state"
+          ],
+          "completionCriteria": "Issue read from Jira (+ Confluence refs); ticket quality gate passed",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "read-specs",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "read-issue"
+          ],
+          "completionCriteria": "Repos identified; platformSpec and repos[].repoSpec recorded",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "analyze-codebase",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "read-specs"
+          ],
+          "completionCriteria": "codebasePatterns recorded per repo",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "risk-analysis",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "analyze-codebase"
+          ],
+          "completionCriteria": "riskAnalysis.level set",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "quality-attributes",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "risk-analysis"
+          ],
+          "completionCriteria": "qualityAttributes recorded",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "testability-analysis",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "analyze-codebase"
+          ],
+          "completionCriteria": "testabilityAnalysis.score 0-100",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "test-strategy",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "quality-attributes",
+            "testability-analysis"
+          ],
+          "completionCriteria": "testStrategy has >=1 type",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "coverage-manifest",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "test-strategy"
+          ],
+          "completionCriteria": "coverageManifest.scenarios >= min-scenarios (bug: reproducing regression scenario)",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "security-assessment",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "risk-analysis"
+          ],
+          "completionCriteria": "STRIDE result stored",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "risk HIGH/CRITICAL or >=2 security indicators",
+          "skipReason": null
+        },
+        {
+          "id": "contract-spec",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "analyze-codebase"
+          ],
+          "completionCriteria": "Contract changes and contract test scenarios stored",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "REST/event/schema surface changes",
+          "skipReason": null
+        },
+        {
+          "id": "exploratory-charters",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "risk-analysis"
+          ],
+          "completionCriteria": "1-3 charters stored",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "risk HIGH/CRITICAL",
+          "skipReason": null
+        },
+        {
+          "id": "persist-scenarios",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "coverage-manifest"
+          ],
+          "completionCriteria": "quality.json phase=plan-complete pushed; qualityStateRef set",
+          "evidence": [],
+          "reports": {
+            "planned": [
+              "features/<JIRA-KEY>/quality.json"
+            ],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "post-quality-summary",
+          "owner": "pep-quality-plan",
+          "status": "pending",
+          "dependsOn": [
+            "persist-scenarios"
+          ],
+          "completionCriteria": "Quality plan comment on Jira (id in evidence)",
+          "evidence": [],
+          "reports": {
+            "planned": [
+              "jira-comment:quality-plan"
+            ],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "quality-plan",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "persist-scenarios",
+            "post-quality-summary"
+          ],
+          "completionCriteria": "Fail-closed checks on quality.json passed",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "deploy-eligibility-plan",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "quality-plan"
+          ],
+          "completionCriteria": "repos[].deployEligibility.plan recorded for every repo",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "propose-subtasks",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "quality-plan"
+          ],
+          "completionCriteria": "Subtasks with levels, dependencies, scenarios and safeCategory proposed",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "create-subtasks",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "propose-subtasks"
+          ],
+          "completionCriteria": "User approved and Jira subtasks exist (or skipped: dry-run)",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "determine-merge-order",
+          "owner": "pep-feature-plan",
+          "status": "pending",
+          "dependsOn": [
+            "create-subtasks",
+            "deploy-eligibility-plan"
+          ],
+          "completionCriteria": "mergeOrder recorded; phase=plan-complete",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "implement",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "create-branch",
+          "owner": "pep-feature-implement",
+          "status": "pending",
+          "dependsOn": [
+            "determine-merge-order"
+          ],
+          "completionCriteria": "Feature branch exists in every repo",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "implement-subtasks",
+          "owner": "pep-feature-implement",
+          "status": "pending",
+          "dependsOn": [
+            "create-branch"
+          ],
+          "completionCriteria": "Every subtask done or skipped with reason; scenarios marked implemented",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "verify-build",
+          "owner": "pep-feature-implement",
+          "status": "pending",
+          "dependsOn": [
+            "implement-subtasks"
+          ],
+          "completionCriteria": "Full build and tests green per repo",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "update-repo-spec",
+          "owner": "pep-feature-implement",
+          "status": "pending",
+          "dependsOn": [
+            "implement-subtasks"
+          ],
+          "completionCriteria": "Spec updated, confirmed accurate, proposed, or skipped (no spec)",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "deploy-eligibility-implementation",
+          "owner": "pep-feature-implement",
+          "status": "pending",
+          "dependsOn": [
+            "verify-build",
+            "update-repo-spec"
+          ],
+          "completionCriteria": "repos[].deployEligibility.implementation recorded on the real diff",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "run-tests",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "deploy-eligibility-implementation"
+          ],
+          "completionCriteria": "Full suites green",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "sonar-gate",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "run-tests"
+          ],
+          "completionCriteria": "Sonar gate PASS, pending-push, or not verified",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "security-scan",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "run-tests"
+          ],
+          "completionCriteria": "No open critical/high security findings",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "quality-gate",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "sonar-gate",
+            "security-scan"
+          ],
+          "completionCriteria": "qualityGate.verdict PASS or WARN",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "rebase",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "quality-gate"
+          ],
+          "completionCriteria": "Branches rebased on default branch, tests green",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "await-push",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "rebase"
+          ],
+          "completionCriteria": "Remote branch SHA equals local HEAD",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "create-prs",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "await-push"
+          ],
+          "completionCriteria": "prUrls has one PR per repo",
+          "evidence": [],
+          "reports": {
+            "planned": [
+              "pr-body"
+            ],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "transition-in-review",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "create-prs"
+          ],
+          "completionCriteria": "Parent issue in In Review status",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "quality-report",
+          "owner": "pep-feature-deliver",
+          "status": "pending",
+          "dependsOn": [
+            "create-prs"
+          ],
+          "completionCriteria": "quality-report.md pushed and Jira comment updated",
+          "evidence": [],
+          "reports": {
+            "planned": [
+              "features/<JIRA-KEY>/quality-report.md",
+              "jira-comment:quality-report"
+            ],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "multi-model-review",
+          "owner": "pep-feature-review",
+          "status": "pending",
+          "dependsOn": [
+            "create-prs"
+          ],
+          "completionCriteria": "Three model reviews consolidated into reviewFindings",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "cross-pr-review",
+          "owner": "pep-feature-review",
+          "status": "pending",
+          "dependsOn": [
+            "create-prs"
+          ],
+          "completionCriteria": "Cross-PR findings recorded",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "more than one repo",
+          "skipReason": null
+        },
+        {
+          "id": "update-scenario-status",
+          "owner": "pep-feature-review",
+          "status": "pending",
+          "dependsOn": [
+            "multi-model-review"
+          ],
+          "completionCriteria": "coverageManifest.scenarios[].reviewStatus set",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "post-review-summary",
+          "owner": "pep-feature-review",
+          "status": "pending",
+          "dependsOn": [
+            "multi-model-review"
+          ],
+          "completionCriteria": "Review and summary comment posted on every PR",
+          "evidence": [],
+          "reports": {
+            "planned": [
+              "pr-comment:review-summary"
+            ],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "read-comments",
+          "owner": "pep-feature-review-resolve",
+          "status": "pending",
+          "dependsOn": [
+            "create-prs"
+          ],
+          "completionCriteria": "Unresolved human comments collected",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "human review comments exist",
+          "skipReason": null
+        },
+        {
+          "id": "address-comments",
+          "owner": "pep-feature-review-resolve",
+          "status": "pending",
+          "dependsOn": [
+            "read-comments"
+          ],
+          "completionCriteria": "Changes committed for every accepted comment",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "human review comments exist",
+          "skipReason": null
+        },
+        {
+          "id": "await-feedback-push",
+          "owner": "pep-feature-review-resolve",
+          "status": "pending",
+          "dependsOn": [
+            "address-comments"
+          ],
+          "completionCriteria": "Fix commits on remote",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "human review comments exist",
+          "skipReason": null
+        },
+        {
+          "id": "reply-and-resolve",
+          "owner": "pep-feature-review-resolve",
+          "status": "pending",
+          "dependsOn": [
+            "await-feedback-push"
+          ],
+          "completionCriteria": "Replies posted, threads resolved where allowed",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "human review comments exist",
+          "skipReason": null
+        }
+      ]
+    },
+    {
+      "id": "e2e",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "check-readiness",
+          "owner": "pep-e2e-runner",
+          "status": "pending",
+          "dependsOn": [
+            "create-prs"
+          ],
+          "completionCriteria": "Dev subtasks Done, PRs pushed, e2e.method configured",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "E2E triggered (label, user, CRITICAL risk, or deploy.requireE2E)",
+          "skipReason": null
+        },
+        {
+          "id": "queue-e2e",
+          "owner": "pep-e2e-runner",
+          "status": "pending",
+          "dependsOn": [
+            "check-readiness"
+          ],
+          "completionCriteria": "Run reference recorded",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "E2E triggered",
+          "skipReason": null
+        },
+        {
+          "id": "await-e2e",
+          "owner": "pep-e2e-runner",
+          "status": "pending",
+          "dependsOn": [
+            "queue-e2e"
+          ],
+          "completionCriteria": "e2e.result recorded",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "E2E triggered",
+          "skipReason": null
+        },
+        {
+          "id": "exploratory-charters-handoff",
+          "owner": "pep-e2e-runner",
+          "status": "pending",
+          "dependsOn": [
+            "check-readiness"
+          ],
+          "completionCriteria": "Charters handed to user",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "exploratory requested and charters exist",
+          "skipReason": null
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "auto-merge",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [
+            "post-review-summary"
+          ],
+          "completionCriteria": "Safe lane only: merge checks re-verified on the reviewed PR head; every PR merged in mergeOrder and recorded in safeLane.merges (or reason recorded)",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "safeLane.active == true",
+          "skipReason": null
+        },
+        {
+          "id": "production-deploy",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [
+            "post-review-summary"
+          ],
+          "completionCriteria": "All deploy conditions re-verified (merge commit when requiresMerge); pipeline run succeeded and recorded in state.deploy (or blockedBy recorded)",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null,
+          "condition": "at least one repo eligible at planning, or explicit user request",
+          "skipReason": null
+        }
+      ]
+    },
+    {
+      "id": "complete",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "verify-all-tasks",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [],
+          "completionCriteria": "All required tasks completed; report printed",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        },
+        {
+          "id": "final-report",
+          "owner": "pep-feature-orchestrator",
+          "status": "pending",
+          "dependsOn": [
+            "verify-all-tasks"
+          ],
+          "completionCriteria": "Final quality-report.md pushed, Jira summary updated, lock released",
+          "evidence": [],
+          "reports": {
+            "planned": [],
+            "emitted": []
+          },
+          "startedAt": null,
+          "completedAt": null,
+          "actor": null,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

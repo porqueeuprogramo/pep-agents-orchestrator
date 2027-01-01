@@ -1,0 +1,72 @@
+# Copy to ~/.pep/config.yaml (chmod 600) or let pep-feature-orchestrator create it on first run.
+# No secret values here: MCP servers keep their own credentials; REST fallbacks read env vars.
+
+version: 1                      # required
+
+user:
+  displayName: "Jane Doe"       # used in state history and locks (default: git user.name)
+  persistedLanguage: en         # language for code, commits, PRs, Jira, Confluence, state files
+
+sharedState:                    # required — team repo where state.json/quality.json/quality-report.md live
+  remote: git@github.com:<org>/<state-repo>.git
+  localPath: ~/pep-state
+  branch: main
+  lockTtlHours: 8
+
+integrations:
+  jira:                         # required
+    mcpServer: jira             # name of the MCP server in your MCP client config
+    baseUrl: https://<your-site>.atlassian.net
+    inProgressStatus: In Progress
+    inReviewStatus: In Review
+    subtaskIssueType: Sub-task
+  confluence:                   # optional (null to disable)
+    mcpServer: confluence
+    spaces: [ENG]               # spaces the planner may search
+  github:                       # required
+    mcpServer: github
+    host: github.com            # or your GitHub Enterprise host
+    cliFallback: true           # use `gh` when an MCP call is not available
+  sonarqube:                    # optional (null to disable)
+    mcpServer: sonarqube
+    hostUrl: https://sonarcloud.io
+    projectKeyPattern: "<org>_<repo>"   # how to derive the project key from the repo name
+  cloud:                        # optional
+    skill: pep-cloud-access
+    provider: aws               # aws | azure | gcp
+    aws:
+      ssoSession: null          # optional: name of the [sso-session] block in ~/.aws/config
+    profiles:                   # names only; credentials are resolved by the skill
+      test: my-test-profile
+      production: my-prod-profile
+
+platformSpec:                   # optional system-level spec repo shared by many services
+  remote: null
+  localPath: null
+  ref: main
+
+repos:                          # optional hints so the planner finds local clones quickly
+  - name: payments-service
+    localPath: ~/code/payments-service
+
+git:
+  agentMayPushServiceRepos: false   # default false: the user pushes service repos
+  branchPattern: "feature/<KEY>-<slug>"
+
+review:
+  models: []                    # optional: up to 3 model ids for the multi-model review;
+                                # empty → the review agent picks 3 different available models
+
+e2e:
+  method: none                  # none | github-workflow | command | http
+  githubWorkflow:               # when method = github-workflow
+    repo: <org>/<e2e-repo>
+    workflow: e2e.yml
+    inputs: {}
+  command: null                 # when method = command, e.g. "npm run e2e -- --issue {KEY}"
+  http:                         # when method = http
+    queueUrl: null
+    statusUrl: null             # may contain {id}
+    tokenEnv: E2E_TOKEN         # name of the env variable, never the value
+  pollSeconds: 60
+  timeoutMinutes: 90
